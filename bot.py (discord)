@@ -1,0 +1,48 @@
+import discord
+from discord import app_commands
+from discord.ext import commands
+
+TOKEN = ""  
+
+intents = discord.Intents.default()
+intents.members = True
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f"Bot online como {bot.user}!")
+    try:
+        synced = await bot.tree.sync()
+        print(f"Comandos sincronizados: {len(synced)}")
+    except Exception as e:
+        print(e)
+
+
+@bot.tree.command(name="emoji", description="Envia um emoji")
+async def emoji_cmd(interaction: discord.Interaction):
+    await interaction.response.send_message("🔥")
+
+
+@bot.tree.command(name="gif", description="Envia um GIF")
+async def gif_cmd(interaction: discord.Interaction):
+    await interaction.response.send_message(
+        "https://media.tenor.com/7xT2ZVjMxEAAAAAC/mario-dance.gif"
+    )
+
+
+@bot.tree.command(name="membros", description="Mostra quantos membros tem no servidor")
+async def membros_cmd(interaction: discord.Interaction):
+    membros = interaction.guild.member_count
+    await interaction.response.send_message(
+        f"👥 Este servidor tem **{membros} membros**."
+    )
+
+
+@bot.tree.command(name="meuid", description="Mostra o ID do usuário que usou o comando")
+async def meuid_cmd(interaction: discord.Interaction):
+    await interaction.response.send_message(
+        f"🆔 Seu ID é: **{interaction.user.id}**"
+    )
+
+bot.run("")
